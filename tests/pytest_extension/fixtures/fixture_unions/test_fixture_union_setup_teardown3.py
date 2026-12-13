@@ -34,3 +34,20 @@ class TestFoo:
 
     def test_c(self, fa):
         pass
+
+
+class TestParametrizedAlternative:
+    @fixture(scope="class")
+    @parametrize("value", [1])
+    def number(self, request, value):
+        assert not hasattr(request.cls, "number_used")
+        request.cls.number_used = True
+        return value
+
+    @parametrize("item", [fixture_ref(fb), fixture_ref("number")])
+    def test_first(self, item):
+        assert item in (None, 1)
+
+    @parametrize("item", [fixture_ref(fb), fixture_ref("number")])
+    def test_second(self, item):
+        assert item in (None, 1)

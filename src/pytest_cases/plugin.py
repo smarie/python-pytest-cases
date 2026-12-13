@@ -1138,11 +1138,13 @@ def _cleanup_calls_list(metafunc,
             if not in_callspec_explicit_args(c, fixture):
                 # parametrize with a single "not used" value and discard the id
                 if isinstance(p_to_apply, UnionParamz):
+                    argnames = [p_to_apply.union_fixture_name]
                     c_with_dummy = _parametrize_calls(metafunc, [c], p_to_apply.union_fixture_name, [NOT_USED],
                                                       indirect=True, discard_id=True, scope=p_to_apply.scope,
                                                       **p_to_apply.kwargs)
                 else:
-                    _nb_argnames = len(get_param_argnames_as_list(p_to_apply.argnames))
+                    argnames = get_param_argnames_as_list(p_to_apply.argnames)
+                    _nb_argnames = len(argnames)
                     if _nb_argnames > 1:
                         _vals = [(NOT_USED,) * _nb_argnames]
                     else:
@@ -1153,6 +1155,10 @@ def _cleanup_calls_list(metafunc,
                 assert len(c_with_dummy) == 1
                 calls[i] = c_with_dummy[0]
                 c = calls[i]
+                # Pytest groups higher-scoped fixtures by parameter index. Keep NOT_USED
+                # distinct from the first real value, which also gets index 0.
+                for argname in argnames:
+                    c.indices[argname] = -1
 
         # B/ function-scoped non-parametrized fixtures also need to be explicitly deactivated in the callspecs
         # where they are not required, otherwise they will be setup/teardown.
