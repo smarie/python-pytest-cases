@@ -1,5 +1,11 @@
 # Changelog
 
+### 3.10.2 - (in progress) setuptools 82+ compatibility
+
+- Removed the `pkg_resources` check from `setup.py` and the `setuptools<82` cap in
+  `pyproject.toml`, so the package builds with setuptools 82 and newer.
+  Fixes [#372](https://github.com/smarie/python-pytest-cases/issues/372).
+
 ### 3.10.1 - Accurate metadata on PyPi
 
 - Fixed python version in package metadata. `3.13` was missing.

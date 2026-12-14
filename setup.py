@@ -14,16 +14,10 @@ See also:
 """
 from setuptools import setup
 
-
-# (1) check required versions (from https://medium.com/@daveshawley/safely-using-setup-cfg-for-metadata-1babbe54c108)
-import pkg_resources
-
-pkg_resources.require("setuptools>=39.2")
-pkg_resources.require("setuptools_scm")
-
+# (1) Required versions of setuptools and setuptools_scm are declared in pyproject.toml.
 
 # (2) Generate download url using git version
-from setuptools_scm import get_version  # noqa: E402
+from setuptools_scm import get_version
 
 URL = "https://github.com/smarie/python-pytest-cases"
 DOWNLOAD_URL = URL + "/tarball/" + get_version()
