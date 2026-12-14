@@ -4,7 +4,8 @@
 
 - Removed the `pkg_resources` check from `setup.py` and the `setuptools<82` cap in
   `pyproject.toml`, so the package builds with setuptools 82 and newer.
-  Fixes [#372](https://github.com/smarie/python-pytest-cases/issues/372).
+  Fixes [#372](https://github.com/smarie/python-pytest-cases/issues/372). PR
+  [#389](https://github.com/smarie/python-pytest-cases/pull/389) by [pattems](https://github.com/pattems).
 
 ### 3.10.1 - Accurate metadata on PyPi
 
